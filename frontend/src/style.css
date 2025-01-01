@@ -1,0 +1,172 @@
+/* General Styles */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+.App {
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: #f3f4f6;
+}
+
+/* Shoes Container */
+.shoes {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    gap: 20px;
+    justify-content: center; /* Center-align the items */
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* Individual Shoe Card */
+.shoe {
+    flex: 1 1 calc(25% - 20px); /* Responsive width with gap accounted */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.shoe:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Shoe Image */
+img {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #e0f7fa;
+}
+
+/* Buttons */
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 14px;
+}
+
+button.delete {
+    background-color: #f44336;
+    color: white;
+}
+
+button.delete:hover {
+    background-color: #d32f2f;
+}
+
+button.update {
+    background-color: #2196f3;
+    color: white;
+}
+
+button.update:hover {
+    background-color: #1976d2;
+}
+
+button a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Form Styles */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.form input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.form button {
+    background-color: #4caf50;
+    color: white;
+}
+
+.form button:hover {
+    background-color: #388e3c;
+}
+
+/* Headings */
+h1 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: #555;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .shoe {
+        flex: 1 1 calc(50% - 20px);
+    }
+
+    .form {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .shoe {
+        flex: 1 1 100%;
+    }
+
+    img {
+        max-height: 200px;
+    }
+}
+/* Specific style for the Add New Item button */
+.add-item {
+    font-size: 18px;
+    padding: 12px 25px;
+    background-color: #28a745; /* Green background */
+    color: white; /* White text for contrast */
+    border: none;
+    border-radius: 8px; /* Rounded corners */
+    cursor: pointer;
+    font-weight: bold; /* Bold text */
+    transition: all 0.3s ease; /* Smooth hover effect */
+    text-decoration: none; /* Remove underline from the link */
+    display: inline-block; /* Ensure it behaves like a button */
+}
+
+.add-item:hover {
+    background-color: #218838; /* Darker green on hover */
+    transform: scale(1.05); /* Slightly enlarge the button on hover */
+}
