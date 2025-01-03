@@ -7,8 +7,12 @@ const Update = () => {
         prod_name: "",
         prod_description: "",
         price: "",
-        image: ""
+        image: "",
+        category: "",
+        stock: "",
+
     });
+    const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
     const location = useLocation();
     const shoeId = location.pathname.split("/")[2];
@@ -20,6 +24,8 @@ const Update = () => {
                 setShoe(res.data);
             } catch (err) {
                 console.log(err);
+            } finally {
+                setLoading(false);
             }
         };
         fetchShoe();
@@ -37,7 +43,7 @@ const Update = () => {
         e.preventDefault();
 
         // Validation
-        if (!shoe.prod_name || !shoe.prod_description || !shoe.price || !shoe.image) {
+        if (!shoe.prod_name || !shoe.prod_description || !shoe.price || !shoe.image || !shoe.category || !shoe.stock) {
             alert("Please fill in all fields.");
             return;
         }
@@ -46,6 +52,7 @@ const Update = () => {
             await axios.put(`http://localhost:8800/shoes/${shoeId}`, {
                 ...shoe,
                 price: parseFloat(shoe.price), // Ensure price is a number
+                stock: parseInt(shoe.stock, 10), // Ensure stock is a number
             });
             navigate("/");
         } catch (err) {
@@ -53,37 +60,54 @@ const Update = () => {
         }
     };
 
+    if (loading) return <p>Loading...</p>; // Show loading message while data is being fetched
+
     return (
         <div className='form'>
             <h1>Update Item</h1>
             <input
                 type="text"
-                placeholder='Name'
-                value={shoe.prod_name}
+                placeholder="Name"
+                value={shoe.prod_name || ""}
                 onChange={handleChange}
                 name="prod_name"
             />
             <input
                 type="text"
-                placeholder='Description'
-                value={shoe.prod_description}
+                placeholder="Description"
+                value={shoe.prod_description || ""}
                 onChange={handleChange}
                 name="prod_description"
             />
             <input
                 type="text"
-                placeholder='Image URL'
-                value={shoe.image}
+                placeholder="Image URL"
+                value={shoe.image || ""}
                 onChange={handleChange}
                 name="image"
             />
             <input
                 type="number"
-                placeholder='Price'
-                value={shoe.price}
+                placeholder="Price"
+                value={shoe.price || ""}
                 onChange={handleChange}
                 name="price"
             />
+            <input
+                type="text"
+                placeholder="Category"
+                value={shoe.category || ""}
+                onChange={handleChange}
+                name="category"
+            />
+            <input
+                type="number"
+                placeholder="Stock"
+                value={shoe.stock || ""}
+                onChange={handleChange}
+                name="stock"
+            />
+
             <button onClick={handleClick}>Update</button>
         </div>
     );

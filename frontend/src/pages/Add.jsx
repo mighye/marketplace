@@ -7,7 +7,9 @@ const Add = () => {
         prod_name: "",
         prod_description: "",
         price: "",
-        image: ""
+        image: "",
+        category: "",
+        stock: "",
     });
 
     const navigate = useNavigate();
@@ -47,6 +49,9 @@ const Add = () => {
             <input type="text" placeholder='Description' onChange={handleChange} name="prod_description" />
             <input type="text" placeholder='Image URL' onChange={handleChange} name="image" />
             <input type="number" placeholder='Price' onChange={handleChange} name="price" />
+            <input type="text" placeholder="Category" onChange={handleChange} name="category" />
+            <input type="number" placeholder="Stock" onChange={handleChange} name="stock" />
+
             <button onClick={handleClick}>Add</button>
         </div>
     );

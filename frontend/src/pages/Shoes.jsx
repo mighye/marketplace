@@ -42,6 +42,8 @@ const Shoes = () => {
                         {shoe.image && <img src={shoe.image} alt="Shoe" />}
                         <h2>{shoe.prod_name}</h2>
                         <p>{shoe.prod_description}</p>
+                        <p>Category: {shoe.category}</p>
+                        <p>Stock: {shoe.stock}</p>
                         <span>${shoe.price}</span>
                         <button className='delete' onClick={() => handleDelete(shoe.id)}>Delete</button>
                         <Link to={`/update/${shoe.id}`}>
