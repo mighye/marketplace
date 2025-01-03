@@ -20,9 +20,9 @@ function App() {
             <BrowserRouter>
                 <Routes>
                     <Route path="/" element={isAuthenticated ? <Navigate to="/shoes" /> : <Login />} />
-                    <Route path="/shoes" element={isAuthenticated ? <Shoes /> : <Navigate to="/login" />} />
-                    <Route path="/add" element={isAuthenticated ? <Add /> : <Navigate to="/login" />} />
-                    <Route path="/update/:id" element={isAuthenticated ? <Update /> : <Navigate to="/login" />} />
+                    <Route path="/shoes" element={<Shoes />} /> 
+                    <Route path="/add" element={<Add />} /> 
+                    <Route path="/update/:id" element={<Update />} /> 
                     <Route path="/login" element={<Login />} />
                     <Route path="/register" element={<Register />} />
                 </Routes>
