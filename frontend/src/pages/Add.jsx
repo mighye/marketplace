@@ -36,7 +36,7 @@ const Add = () => {
                 ...shoe,
                 price: parseFloat(shoe.price), // Ensure price is a number
             });
-            navigate("/");
+            navigate("/shoes");
         } catch (err) {
             console.log(err);
         }

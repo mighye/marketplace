@@ -3,7 +3,13 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 const Register = () => {
-    const [user, setUser] = useState({ username: "", email: "", password: "" });
+    const [user, setUser] = useState({ 
+        name: "", 
+        email: "", 
+        password: "", 
+        address: "", 
+        phoneNumber: "" 
+    });
     const navigate = useNavigate();
 
     const handleChange = (e) => {
@@ -25,10 +31,45 @@ const Register = () => {
     return (
         <div className="form">
             <h1>Register</h1>
-            <input type="text" placeholder="Username" name="username" onChange={handleChange} />
-            <input type="email" placeholder="Email" name="email" onChange={handleChange} />
-            <input type="password" placeholder="Password" name="password" onChange={handleChange} />
-            <button onClick={handleSubmit}>Register</button>
+                <input
+                    type="text"
+                    placeholder="Full Name"
+                    name="name"
+                    value={user.name}
+                    onChange={handleChange}
+                    required
+                />
+                <input
+                    type="email"
+                    placeholder="Email"
+                    name="email"
+                    value={user.email}
+                    onChange={handleChange}
+                    required
+                />
+                <input
+                    type="password"
+                    placeholder="Password"
+                    name="password"
+                    value={user.password}
+                    onChange={handleChange}
+                    required
+                />
+                <input
+                    type="text"
+                    placeholder="Address"
+                    name="address"
+                    value={user.address}
+                    onChange={handleChange}
+                />
+                <input
+                    type="number"
+                    placeholder="Phone Number"
+                    name="phoneNumber"
+                    value={user.phoneNumber}
+                    onChange={handleChange}
+                />
+                <button onClick={handleSubmit}>Register</button>
             <p>
             Already have an account? <Link to="/login">Login here</Link>
             </p>

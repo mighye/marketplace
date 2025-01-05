@@ -54,7 +54,7 @@ const Update = () => {
                 price: parseFloat(shoe.price), // Ensure price is a number
                 stock: parseInt(shoe.stock, 10), // Ensure stock is a number
             });
-            navigate("/");
+            navigate("/shoes");
         } catch (err) {
             console.log(err);
         }
