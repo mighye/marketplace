@@ -50,6 +50,7 @@ const AdminOrders = () => {
                         <p><strong>User ID:</strong> {order.userID}</p>
                         <p><strong>Status:</strong> {order.status}</p>
                         <p><strong>Total Amount:</strong> ${order.totalAmount}</p>
+                        <p><strong>Customer Name:</strong> {order.name}</p>
                         <p><strong>Shipping Address:</strong> {order.shippingAddress}</p>
 
                         <select value={order.status} onChange={(e) => handleUpdateOrderStatus(order.orderID, e.target.value)}>

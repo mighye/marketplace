@@ -30,8 +30,6 @@ const Login = () => {
                 navigate("/home"); // Customer home page
             }
 
-            
-
             alert("Login successful!");
         } catch (err) {
             alert(err.response?.data?.error || "Invalid username or password.");    
@@ -41,8 +39,8 @@ const Login = () => {
     return (
         <div className="form">
             <h1>Login</h1>
-            <input type="text" placeholder="Email" name="email" onChange={handleChange} />
-            <input type="password" placeholder="Password" name="password" onChange={handleChange} />
+            <input type="text" placeholder="Email" name="email" onChange={handleChange} autoComplete="email" />
+<input type="password" placeholder="Password" name="password" onChange={handleChange} autoComplete="current-password" />
             <button onClick={handleSubmit}>Login</button>
             <p>
             Don't have an account? <Link to="/register">Register here</Link>

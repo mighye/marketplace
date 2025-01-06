@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
-//import "./Navbar.css";
+import "./Navbar.css";
 
 const Navbar = () => {
     const navigate = useNavigate();
@@ -28,7 +28,7 @@ const Navbar = () => {
                         <li><Link to="/orders">Orders</Link></li>
                     </>
                 )}
-
+    
                 {/* Links only visible to admins */}
                 {userRole === "Admin" && (
                     <>

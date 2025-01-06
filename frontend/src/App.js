@@ -3,31 +3,31 @@ import {
     Routes, 
     Route,
     Navigate
-  } from "react-router-dom";
-  import Shoes from "./pages/Shoes";
-  import Add from "./pages/Add";
-  import Update from "./pages/Update";
-  import Login from "./pages/Login";
-  import Register from "./pages/Register";
-  import Home from "./pages/Home";
-  import Cart from "./pages/Cart";
-  import OrderDetail from "./pages/OrderDetail";
-  import Orders from "./pages/Orders";
-  import AdminOrders from "./pages/AdminOrders";
-  import Navbar from "./components/Navbar";
-  import "./style.css";
+} from "react-router-dom";
+import Shoes from "./pages/Shoes";
+import Add from "./pages/Add";
+import Update from "./pages/Update";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Home from "./pages/Home";
+import Cart from "./pages/Cart";
+import OrderDetail from "./pages/OrderDetail";
+import Orders from "./pages/Orders";
+import AdminOrders from "./pages/AdminOrders";
+import Navbar from "./components/Navbar";
+import "./style.css";
   
-  function App() {
-      const isAuthenticated = !!localStorage.getItem("userID"); // Check if the user is logged in
-      const userRole = localStorage.getItem("role"); // Get user role from localStorage
+    function App() {
+        const isAuthenticated = !!localStorage.getItem("userID"); // Check if the user is logged in
+        const userRole = localStorage.getItem("role"); // Get user role from localStorage
   
-      return (
-          <div className="App">
-              <BrowserRouter>
-                  <Navbar />
-                  <Routes>
-                      {/* Default Route */}
-                      <Route
+        return (
+            <div className="App">
+                <BrowserRouter>
+                    <Navbar />
+                    <Routes>
+                        {/* Default Route */}
+                        <Route
                           path="/"
                           element={
                               isAuthenticated
@@ -38,32 +38,32 @@ import {
                           }
                       />
   
-                      {/* Admin Routes */}
-                      <Route
+                        {/* Admin Routes */}
+                        <Route
                           path="/shoes"
                           element={
                               isAuthenticated && userRole === "Admin"
                                   ? <Shoes />
                                   : <Navigate to="/login" />
                           }
-                      />
-                      <Route
-                          path="/add"
-                          element={
-                              isAuthenticated && userRole === "Admin"
-                                  ? <Add />
-                                  : <Navigate to="/login" />
-                          }
-                      />
-                      <Route
+                        />
+                        <Route
+                            path="/add"
+                            element={
+                                isAuthenticated && userRole === "Admin"
+                                    ? <Add />
+                                    : <Navigate to="/login" />
+                            }
+                        />
+                        <Route
                           path="/update/:id"
                           element={
                               isAuthenticated && userRole === "Admin"
-                                  ? <Update />
-                                  : <Navigate to="/login" />
+                                    ? <Update />
+                                    : <Navigate to="/login" />
                           }
-                      />
-                      <Route 
+                        />
+                        <Route 
                           path="/admin/orders" 
                           element={
                             isAuthenticated && userRole === "Admin"
@@ -72,24 +72,17 @@ import {
                             } 
                         />
 
-  
-                      {/* Customer Routes */}
-                      <Route
-                          path="/home"
-                          element={
-                              isAuthenticated && userRole === "Customer"
-                                  ? <Home />
-                                  : <Navigate to="/login" />
-                          }
-                      />
-                      <Route
-                          path="/cart"
-                          element={
-                              isAuthenticated && userRole === "Customer"
-                                  ? <Cart />
-                                  : <Navigate to="/login" />
-                          }
-                      />
+
+                        {/* Customer Routes */}
+                        <Route path="/home" element={<Home />} /> 
+                        <Route
+                            path="/cart"
+                            element={
+                                isAuthenticated && userRole === "Customer"
+                                    ? <Cart />
+                                    : <Navigate to="/login" />
+                            }
+                        />
                       <Route
                           path="/orders"
                           element={

@@ -162,6 +162,7 @@ app.post("/login", (req, res) => {
             return res.status(500).json({ error: "Internal server error." });
         }
     });
+    
 });
 
 /* ORDER CLASS */
@@ -420,8 +421,8 @@ app.get('/admin/orders', (req, res) => {
     const query = `
         SELECT 
             o.orderID, o.orderDate, o.status, o.totalAmount, o.shippingAddress,
-            oi.shoeID, oi.quantity, oi.price, s.prod_name, s.image,
-            u.name AS customerName
+            oi.shoeID, oi.quantity, oi.price, s.prod_name, s.image, u.userID,
+            u.name
         FROM orders o
         JOIN order_items oi ON o.orderID = oi.orderID
         JOIN shoes s ON oi.shoeID = s.id
@@ -441,10 +442,11 @@ app.get('/admin/orders', (req, res) => {
                 orders[item.orderID] = {
                     orderID: item.orderID,
                     orderDate: item.orderDate,
+                    userID: item.userID,
                     status: item.status,
                     totalAmount: item.totalAmount,
                     shippingAddress: item.shippingAddress,
-                    customerName: item.customerName,
+                    name: item.name,
                     items: []
                 };
             }

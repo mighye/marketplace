@@ -7,6 +7,8 @@ const Shoes = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
+    const LOW_STOCK_THRESHOLD = 5; // Define the low stock threshold
+
     useEffect(() => {
         const fetchAllShoes = async () => {
             try {
@@ -35,7 +37,7 @@ const Shoes = () => {
 
     return (
         <div>
-            <h1>Marketplace</h1>
+            <h1>ADMIN DASHBOARD</h1>
             <div className='shoes'>
                 {shoes.map((shoe) => (
                     <div className='shoe' key={shoe.id}>
@@ -43,7 +45,16 @@ const Shoes = () => {
                         <h2>{shoe.prod_name}</h2>
                         <p>{shoe.prod_description}</p>
                         <p>Category: {shoe.category}</p>
-                        <p>Stock: {shoe.stock}</p>
+                        <p>
+                            Stock: {shoe.stock}{' '}
+                            {shoe.stock <= 0 ? (
+                                <span style={{ color: 'red' }}>Out of Stock</span>
+                            ) : shoe.stock < LOW_STOCK_THRESHOLD ? (
+                                <span style={{ color: 'orange' }}>Low Stock</span>
+                            ) : (
+                                <span style={{ color: 'green' }}>In Stock</span>
+                            )}
+                        </p>
                         <span>${shoe.price}</span>
                         <button className='delete' onClick={() => handleDelete(shoe.id)}>Delete</button>
                         <Link to={`/update/${shoe.id}`}>
@@ -52,9 +63,7 @@ const Shoes = () => {
                     </div>
                 ))}
             </div>
-            <button className="add-item">
-                <Link to="/add">Add New Item</Link>
-            </button>
+            <button className="add-item"><Link to="/add">Add New Item</Link></button>
         </div>
     );
 };
