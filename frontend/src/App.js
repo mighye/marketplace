@@ -2,7 +2,6 @@ import {
     BrowserRouter, 
     Routes, 
     Route,
-    Navigate
 } from "react-router-dom";
 import Shoes from "./pages/Shoes";
 import Add from "./pages/Add";
@@ -18,8 +17,6 @@ import Navbar from "./components/Navbar";
 import "./style.css";
   
     function App() {
-        const isAuthenticated = !!localStorage.getItem("userID"); // Check if the user is logged in
-        const userRole = localStorage.getItem("role"); // Get user role from localStorage
   
         return (
             <div className="App">
@@ -27,86 +24,27 @@ import "./style.css";
                     <Navbar />
                     <Routes>
                         {/* Default Route */}
-                        <Route
-                          path="/"
-                          element={
-                              isAuthenticated
-                                  ? userRole === "Admin"
-                                      ? <Navigate to="/shoes" />
-                                      : <Navigate to="/home" />
-                                  : <Login />
-                          }
-                      />
-  
-                        {/* Admin Routes */}
-                        <Route
-                          path="/shoes"
-                          element={
-                              isAuthenticated && userRole === "Admin"
-                                  ? <Shoes />
-                                  : <Navigate to="/login" />
-                          }
-                        />
-                        <Route
-                            path="/add"
-                            element={
-                                isAuthenticated && userRole === "Admin"
-                                    ? <Add />
-                                    : <Navigate to="/login" />
-                            }
-                        />
-                        <Route
-                          path="/update/:id"
-                          element={
-                              isAuthenticated && userRole === "Admin"
-                                    ? <Update />
-                                    : <Navigate to="/login" />
-                          }
-                        />
-                        <Route 
-                          path="/admin/orders" 
-                          element={
-                            isAuthenticated && userRole === "Admin"
-                                ? <AdminOrders />
-                                : <Navigate to="/login" />
-                            } 
-                        />
+                        <Route path="/" element={<Home />} />
 
+                        {/* Admin Routes */}
+                        <Route path="/shoes" element={<Shoes />} />
+                        <Route path="/add" element={<Add />} />
+                        <Route path="/update/:id" element={<Update />}  />
+                        <Route path="/admin/orders" element={<AdminOrders />} />
 
                         {/* Customer Routes */}
                         <Route path="/home" element={<Home />} /> 
-                        <Route
-                            path="/cart"
-                            element={
-                                isAuthenticated && userRole === "Customer"
-                                    ? <Cart />
-                                    : <Navigate to="/login" />
-                            }
-                        />
-                      <Route
-                          path="/orders"
-                          element={
-                              isAuthenticated && userRole === "Customer"
-                                  ? <Orders />
-                                  : <Navigate to="/login" />
-                          }
-                      />
-                      <Route
-                          path="/orders/:orderID"
-                          element={
-                              isAuthenticated && userRole === "Customer"
-                                  ? <OrderDetail />
-                                  : <Navigate to="/login" />
-                          }
-                      />
+                        <Route path="/cart" element={<Cart />} />
+                        <Route path="/orders" element={<Orders />} />
+                        <Route path="/orders/:orderID" element={<OrderDetail /> } />
   
-                      {/* Public Routes */}
-                      <Route path="/login" element={isAuthenticated ? <Navigate to="/" /> : <Login />} />
-                      <Route path="/register" element={isAuthenticated ? <Navigate to="/" /> : <Register />} />
-                  </Routes>
-              </BrowserRouter>
-          </div>
-      );
-  }
+                        {/* Public Routes */}
+                        <Route path="/login" element={ <Login />} />
+                        <Route path="/register" element={ <Register />} />
+                    </Routes>
+                </BrowserRouter>
+            </div>
+        );
+    }
   
   export default App;

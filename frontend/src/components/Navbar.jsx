@@ -8,19 +8,22 @@ const Navbar = () => {
     const isAuthenticated = localStorage.getItem("userID"); // Check if the user is logged in
 
     const handleLogout = () => {
-        localStorage.removeItem("userID");
-        localStorage.removeItem("role");
-        localStorage.removeItem("token");
-        
-        navigate("/login"); // Redirect to login page
+        if (window.confirm("Are you sure you want to log out?")) {
+            localStorage.removeItem("userID");
+            localStorage.removeItem("role");
+            localStorage.removeItem("token");
+            
+            alert("Logged out successfully!");  
+            navigate("/login"); // Redirect to login page
+        }
     };
 
     return (
         <nav>
             <ul>
                 {/* Common Links */}
-                <li><Link to={userRole === "Admin" ? "/shoes" : "/home"}>Home</Link></li>
-
+                <li><Link to="/home">Home</Link></li>
+        
                 {/* Links only visible to customers */}
                 {userRole === "Customer" && (
                     <>
@@ -32,6 +35,7 @@ const Navbar = () => {
                 {/* Links only visible to admins */}
                 {userRole === "Admin" && (
                     <>
+                        <li><Link to="/shoes">Admin Dashboard</Link></li>
                         <li><Link to="/add">Add Item</Link></li>
                         <li><Link to="/admin/orders">Orders</Link></li>
                     </>

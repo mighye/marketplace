@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Shoes = () => {
     const [shoes, setShoes] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-
-    const LOW_STOCK_THRESHOLD = 5; // Define the low stock threshold
+    const navigate = useNavigate();
+    
+    const LOW_STOCK_THRESHOLD = 5; 
 
     useEffect(() => {
         const fetchAllShoes = async () => {
@@ -31,6 +32,16 @@ const Shoes = () => {
             console.log(err);
         }
     };
+
+    const userRole = localStorage.getItem("role"); // Get the user role from localStorage
+    const isAuthenticated = localStorage.getItem("userID"); // Check if the user is logged in
+
+    useEffect(() => {
+        
+        if (!isAuthenticated || userRole !== "Admin") {
+            navigate("/");
+        }
+    }, [isAuthenticated, userRole, navigate]);
 
     if (loading) return <p>Loading...</p>;
     if (error) return <p>{error}</p>;

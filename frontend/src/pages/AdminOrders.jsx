@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 const AdminOrders = () => {
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const navigate = useNavigate();
 
     useEffect(() => {
         const fetchOrders = async () => {
@@ -32,6 +34,16 @@ const AdminOrders = () => {
         }
     };
 
+    const userRole = localStorage.getItem("role"); // Get the user role from localStorage
+    const isAuthenticated = localStorage.getItem("userID"); // Check if the user is logged in
+
+    useEffect(() => {
+        
+        if (!isAuthenticated || userRole !== "Admin") {
+            navigate("/");
+        }
+    }, [isAuthenticated, userRole, navigate]);
+
     if (loading) {
         return <div>Loading...</div>;
     }
@@ -41,7 +53,7 @@ const AdminOrders = () => {
     }
 
     return (
-        <div>
+        <div className="admin-orders">
             <h2>Orders</h2>
             <ul>
                 {orders.map(order => (

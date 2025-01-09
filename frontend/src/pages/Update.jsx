@@ -60,6 +60,16 @@ const Update = () => {
         }
     };
 
+    const userRole = localStorage.getItem("role"); // Get the user role from localStorage
+    const isAuthenticated = localStorage.getItem("userID"); // Check if the user is logged in
+
+    useEffect(() => {
+        
+        if (!isAuthenticated || userRole !== "Admin") {
+            navigate("/");
+        }
+    }, [isAuthenticated, userRole, navigate]);
+
     if (loading) return <p>Loading...</p>; // Show loading message while data is being fetched
 
     return (

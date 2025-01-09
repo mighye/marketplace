@@ -26,10 +26,14 @@ const Home = () => {
     // Handle Add to Cart
     const handleAddToCart = async (shoe) => {
         const userID = localStorage.getItem("userID");
-    
+        const userRole = localStorage.getItem("role");
         if (!userID) {
             alert("You need to be logged in to add items to the cart.");
             navigate("/login"); // Redirect to login if not logged in
+            return; 
+        }
+        if (userRole !== "Customer") {
+            alert("Only customers can add items to the cart.");
             return;
         }
     
@@ -91,9 +95,13 @@ const Home = () => {
                         <p>Category: {shoe.category}</p>
                         <p>Stock: {shoe.stock}</p>
                         <span>${shoe.price}</span>
-                        <button className='add-to-cart' onClick={() => handleAddToCart(shoe)}>
-                            Add to Cart
-                        </button>
+                        {shoe.stock > 0 ? (
+                            <button className='add-to-cart' onClick={() => handleAddToCart(shoe)}>
+                                Add to Cart
+                            </button>
+                        ) : (
+                            <p style={{ color: 'red'}}>Out of Stock</p>
+                        )}
                     </div>
                 ))}
             </div>

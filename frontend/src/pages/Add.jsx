@@ -1,5 +1,5 @@
 import axios from 'axios';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const Add = () => {
@@ -13,6 +13,15 @@ const Add = () => {
     });
 
     const navigate = useNavigate();
+
+    const userRole = localStorage.getItem("role"); // Get the user role from localStorage
+    const isAuthenticated = localStorage.getItem("userID"); // Check if the user is logged in
+
+    useEffect(() => {
+        if (!isAuthenticated || userRole !== "Admin") {
+            navigate("/");
+        }
+    }, [isAuthenticated, userRole, navigate]);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -41,6 +50,10 @@ const Add = () => {
             console.log(err);
         }
     };
+
+
+
+
 
     return (
         <div className='form'>

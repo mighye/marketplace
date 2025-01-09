@@ -229,7 +229,7 @@ app.get('/orders', (req, res) => {
     const query = `
         SELECT 
             o.orderID, o.orderDate, o.status, o.totalAmount, o.shippingAddress,
-            oi.shoeID, oi.quantity, oi.price, s.prod_name, s.image
+            oi.shoeID, oi.quantity, oi.price, s.prod_name, s.image, s.prod_description
         FROM orders o
         JOIN order_items oi ON o.orderID = oi.orderID
         JOIN shoes s ON oi.shoeID = s.id
@@ -255,12 +255,14 @@ app.get('/orders', (req, res) => {
                     items: []
                 };
             }
+
             orders[item.orderID].items.push({
                 shoeID: item.shoeID,
                 quantity: item.quantity,
                 price: item.price,
                 prod_name: item.prod_name,
-                image: item.image
+                prod_description: item.prod_description,
+                image: item.image       
             });
         });
 
@@ -268,15 +270,16 @@ app.get('/orders', (req, res) => {
     });
 });
 
-// Get order details by order ID
-app.get('/orders/:orderID', (req, res) => {
+app.get('/orders/:orderID', (req, res) => { // Get order details by order ID
     const orderID = req.params.orderID;
 
     const query = `
         SELECT 
             o.orderID, o.orderDate, o.status, o.totalAmount, o.shippingAddress,
-            oi.shoeID, oi.quantity, oi.price, s.prod_name, s.image
+            u.name, u.email,
+            oi.shoeID, oi.quantity, oi.price, s.prod_name, s.image, s.prod_description
         FROM orders o
+        JOIN users u ON o.userID = u.userID
         JOIN order_items oi ON o.orderID = oi.orderID
         JOIN shoes s ON oi.shoeID = s.id
         WHERE o.orderID = ?
@@ -297,13 +300,17 @@ app.get('/orders/:orderID', (req, res) => {
                 order.status = item.status;
                 order.totalAmount = item.totalAmount;
                 order.shippingAddress = item.shippingAddress;
+                order.name = item.name;
+                order.email = item.email;
                 order.items = [];
             }
             order.items.push({
                 shoeID: item.shoeID,
                 quantity: item.quantity,
                 price: item.price,
+                name: item.name,
                 prod_name: item.prod_name,
+                prod_description: item.prod_description,
                 image: item.image
             });
         });
@@ -312,8 +319,7 @@ app.get('/orders/:orderID', (req, res) => {
     });
 });
 
-// Cancel an order
-app.delete('/orders/:orderID', (req, res) => {
+app.delete('/orders/:orderID', (req, res) => { // Cancel an order
     const orderID = req.params.orderID;
 
     // Check if the order can be cancelled
@@ -491,14 +497,28 @@ app.post('/cart', async (req, res) => {
                     res.status(200).json({ message: "Cart updated successfully" });
                 });
             } else {
-                // If the product doesn't exist, insert a new row
-                const insertQuery = 'INSERT INTO cart (userID, shoeID, quantity, totalCost) VALUES (?, ?, ?, ?)';
-                db.query(insertQuery, [userID, shoeID, quantity, totalCost], (err) => {
+                // If the product doesn't exist, check the stock before inserting a new row
+                const stockQuery = 'SELECT stock FROM shoes WHERE id = ?';
+                db.query(stockQuery, [shoeID], (err, stockResult) => {
                     if (err) {
-                        console.error("Error inserting into cart:", err);
-                        return res.status(500).json({ error: "Failed to add to cart" });
+                        console.error("Error checking stock:", err);
+                        return res.status(500).json({ error: "Database error" });
                     }
-                    res.status(201).json({ message: "Item added to cart successfully" });
+
+                    const stock = stockResult[0].stock;
+                    if (quantity > stock) {
+                        return res.status(400).json({ error: "You cannot add more than the available stock." });
+                    }
+
+                    // If the product doesn't exist, insert a new row
+                    const insertQuery = 'INSERT INTO cart (userID, shoeID, quantity, totalCost) VALUES (?, ?, ?, ?)';
+                    db.query(insertQuery, [userID, shoeID, quantity, totalCost], (err) => {
+                        if (err) {
+                            console.error("Error inserting into cart:", err);
+                            return res.status(500).json({ error: "Failed to add to cart" });
+                        }
+                        res.status(201).json({ message: "Item added to cart successfully" });
+                    });
                 });
             }
         });
@@ -507,7 +527,6 @@ app.post('/cart', async (req, res) => {
         res.status(500).json({ error: "Failed to add item to cart" });
     }
 });
-
 
 app.get('/cart/:userID', async (req, res) => {
     const { userID } = req.params;

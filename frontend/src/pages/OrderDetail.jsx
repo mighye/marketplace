@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useParams, useNavigate } from 'react-router-dom';
 
+
 const OrderDetail = () => {
     const { orderID } = useParams();
     const [order, setOrder] = useState(null);
@@ -29,6 +30,15 @@ const OrderDetail = () => {
         return new Date(date).toLocaleString();
     };
 
+    const userRole = localStorage.getItem("role"); // Get the user role from localStorage
+    const isAuthenticated = localStorage.getItem("userID"); // Check if the user is logged in
+
+    useEffect(() => {
+        if (!isAuthenticated || userRole !== "Customer") {
+            navigate("/");
+        }
+    }, [isAuthenticated, userRole, navigate]);
+
     if (loading) {
         return <div>Fectching order details...</div>;
     }
@@ -54,23 +64,31 @@ const OrderDetail = () => {
     };
 
     return (
-        <div>
-            <h2>Order Details</h2>
-            <p><strong>Order ID:</strong> {order.orderID}</p>
-            <p><strong>Date:</strong> {formatDate(order.orderDate)}</p>
-            <p><strong>Status:</strong> {order.status}</p>
-            <p><strong>Total Amount:</strong> ${order.totalAmount}</p>
-            <p><strong>Shipping Address:</strong> {order.shippingAddress}</p>
-
+        <div className="order-detail-container">
+            <h2 className="order-detail-header">Order Details</h2>
+            <div className="order-detail-info">
+                <p><strong>Order ID:</strong> {order.orderID}</p>
+                <p><strong>Order Status:</strong> {order.status}</p>
+                <p><strong>Date:</strong> {formatDate(order.orderDate)}</p>
+                <p><strong>Name:</strong> {order.name}</p>
+                <p><strong>Shipping Address:</strong> {order.shippingAddress}</p>
+            </div>
             <h3>Items</h3>
-            <ul>
+            <ul className="order-items">
                 {order.items.map(item => (
                     <li key={item.shoeID}>
-                        {item.prod_name} - {item.quantity} x ${item.price}
+                        <img src={item.image} alt={item.prod_name} />
+                        <h4>{item.prod_name} - x{item.quantity}</h4>
+                        <p>{item.prod_description}</p>
                     </li>
                 ))}
             </ul>
-            <button onClick={handleCancelOrder}>Cancel Order</button>
+            <p className="order-total"><strong>Order Total:</strong> ${order.totalAmount}</p>
+            {order.status === 'Shipped' ? (
+                <button className="order-received-button"onClick={() => navigate('/orders')}>Order Received</button>
+            ) : (
+                <button className="cancel-order-button" onClick={handleCancelOrder}>Cancel Order</button>
+            )}
         </div>
     );
 };

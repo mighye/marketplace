@@ -144,6 +144,17 @@ const CartPage = () => {
             }
         }
     };
+
+    const userRole = localStorage.getItem("role"); // Get the user role from localStorage
+    const isAuthenticated = localStorage.getItem("userID"); // Check if the user is logged in
+
+    useEffect(() => {
+        
+        if (!isAuthenticated || userRole !== "Customer") {
+            navigate("/");
+        }
+    }, [isAuthenticated, userRole, navigate]);
+
     
     return (
         <div className="cart-container">
@@ -164,14 +175,14 @@ const CartPage = () => {
                                         className="quantity-button"
                                         onClick={() => handleQuantityChange(item.cartID, item.quantity - 1, item.price)}
                                     >
-                                        -
+                                    -
                                     </button>
                                     <span className="quantity-display">{item.quantity}</span>
                                     <button
                                         className="quantity-button"
                                         onClick={() => handleQuantityChange(item.cartID, item.quantity + 1, item.price)}
                                     >
-                                        +
+                                    +
                                     </button>
                                 </div>
                                 <button className="remove-button" onClick={() => handleRemoveItem(item.cartID)}>
@@ -194,7 +205,6 @@ const CartPage = () => {
                         placeholder="Enter shipping address"
                     ></textarea>
                 </div>
-
 
             <button className="place-order-button" onClick={handlePlaceOrder}>
                 Place Order
