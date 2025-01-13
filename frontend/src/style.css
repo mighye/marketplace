@@ -419,6 +419,8 @@ h2 {
 
 .order-items li {
     margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 20px;
 }
 
 .order-items li img {
@@ -464,34 +466,6 @@ h2 {
     margin-bottom: 10px;
 }
 
-.order-items {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.order-items li {
-    margin-bottom: 20px;
-}
-
-.order-items li img {
-    width: 100px;
-    height: 100px;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-right: 20px;
-}
-
-.order-items li h4 {
-    font-size: 16px;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-.order-items li p {
-    margin-bottom: 10px;
-}
-
 .order-total {
     font-size: 18px;
     font-weight: bold;
@@ -518,4 +492,4 @@ h2 {
 
 .cancel-order-button:hover {
     background-color: #d32f2f;
-}
+} 

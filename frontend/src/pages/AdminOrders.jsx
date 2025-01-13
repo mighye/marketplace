@@ -27,6 +27,12 @@ const AdminOrders = () => {
     const handleUpdateOrderStatus = async (orderID, status) => {
         try {
             await axios.put(`http://localhost:8800/admin/orders/${orderID}`, { status: status });
+            // Update the orders state with the new status
+            setOrders((prevOrders) =>
+                prevOrders.map((order) =>
+                    order.orderID === orderID ? { ...order, status: status } : order
+                )
+            );
             alert("Order status updated successfully!");
         } catch (error) {
             console.error('Error updating order status:', error);
@@ -37,7 +43,7 @@ const AdminOrders = () => {
     const userRole = localStorage.getItem("role"); // Get the user role from localStorage
     const isAuthenticated = localStorage.getItem("userID"); // Check if the user is logged in
 
-    useEffect(() => {
+    useEffect(() => { // Check if the user is authenticated and has the role of 'admin'
         
         if (!isAuthenticated || userRole !== "Admin") {
             navigate("/");

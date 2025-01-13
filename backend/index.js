@@ -106,13 +106,13 @@ app.post("/register", async (req, res) => {
         const values = [name, email, hashedPassword, address, phoneNumber, role || "Customer"];
         db.query(q, values, (err, result) => {
             if (err) {
-                console.error("Database error:", err); // Log the error
+                console.error("Database error:", err); 
                 return res.status(500).json({ error: "Database error." });
             }
             res.status(201).json({ message: "User created successfully!", userID: result.insertId });
         });
     } catch (err) {
-        console.error("Server error:", err); // Log the error
+        console.error("Server error:", err); 
         res.status(500).json({ error: "Server error." });
     }
 });
@@ -165,8 +165,8 @@ app.post("/login", (req, res) => {
     
 });
 
-/* ORDER CLASS */
 
+/* ORDER CLASS */
 app.post('/orders', async (req, res) => {
     const { userID, items, totalAmount, shippingAddress } = req.body;
 
@@ -398,7 +398,6 @@ app.put('/shoes/:id/stock', (req, res) => {
 });
 
 
-
 /* ADMIN DASHBOARD */
 
 // Update order status
@@ -468,6 +467,7 @@ app.get('/admin/orders', (req, res) => {
         res.status(200).json(Object.values(orders));
     });
 });
+
 
 /* CART CLASS */
 app.post('/cart', async (req, res) => {

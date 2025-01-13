@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react'; 
 import axios from 'axios';
 import { useParams, useNavigate } from 'react-router-dom';
 
@@ -36,7 +36,7 @@ const OrderDetail = () => {
     useEffect(() => {
         if (!isAuthenticated || userRole !== "Customer") {
             navigate("/");
-        }
+        }   
     }, [isAuthenticated, userRole, navigate]);
 
     if (loading) {
@@ -74,15 +74,26 @@ const OrderDetail = () => {
                 <p><strong>Shipping Address:</strong> {order.shippingAddress}</p>
             </div>
             <h3>Items</h3>
-            <ul className="order-items">
-                {order.items.map(item => (
-                    <li key={item.shoeID}>
-                        <img src={item.image} alt={item.prod_name} />
-                        <h4>{item.prod_name} - x{item.quantity}</h4>
-                        <p>{item.prod_description}</p>
-                    </li>
-                ))}
-            </ul>
+            <div className="order-details">
+                <ul className="order-items">
+                    {order.items.map(item => (
+                        <li key={item.shoeID} className="order-item">
+                            <img 
+                                src={item.image.startsWith('/') ? item.image : `/${item.image}`} 
+                                alt={item.prod_name} 
+                                className="order-item-image" 
+                                onError={(e) => { e.target.src = '/placeholder.jpg'; }} 
+                            />
+                            <div className="order-item-info">
+                                <h3>{item.prod_name}</h3> 
+                                <p>{item.prod_description}</p>
+                                <p>Quantity: {item.quantity}</p>
+                                <p>Price: ${item.price}</p>
+                            </div>
+                        </li>
+                    ))}
+                </ul>
+            </div>
             <p className="order-total"><strong>Order Total:</strong> ${order.totalAmount}</p>
             {order.status === 'Shipped' ? (
                 <button className="order-received-button"onClick={() => navigate('/orders')}>Order Received</button>

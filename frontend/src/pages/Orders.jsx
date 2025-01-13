@@ -47,22 +47,22 @@ function Orders() {
             <h2 className="orders-header">Orders</h2>
             <ul className="orders-list">
                 {orders.map(order => (
-                    <li key={order.orderID}>
+                    <li key={order.orderID}>    
                         <Link to={`/orders/${order.orderID}`}> 
                             <div className="order-details">
                             <ul className="order-items">
-                                    {order.items.map(item => (
-                                        <li key={item.shoeID} className="order-item">
-                                            <img src={item.image} alt={item.prod_name} className="order-item-image" />
-                                            <div className="order-item-info">
-                                                <h3>{item.prod_name}</h3> 
-                                                <p>{item.prod_description}</p>
-                                                <p>Quantity: {item.quantity}</p>
-                                                <p>Price: ${item.price}</p>
-                                            </div>
-                                        </li>
-                                    ))}
-                                </ul>
+                                {order.items.map(item => (
+                                    <li key={item.shoeID} className="order-item">
+                                        <img src={item.image} alt={item.prod_name} className="order-item-image" />
+                                        <div className="order-item-info">
+                                            <h3>{item.prod_name}</h3> 
+                                            <p>{item.prod_description}</p>
+                                            <p>Quantity: {item.quantity}</p>
+                                            <p>Price: ${item.price}</p>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
                                 <p>Status: {order.status}</p>
                                 <p>Total: ${order.totalAmount}</p>  
 
