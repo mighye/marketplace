@@ -3,9 +3,11 @@ import axios from 'axios';
 import { useNavigate } from "react-router-dom";
 
 const Home = () => {
-    const [shoes, setShoes] = useState([]);
+    const [shoes, setShoes] = useState([]); // Stores all shoes data
+    const [filteredShoes, setFilteredShoes] = useState([]); // Stores filtered shoes based on search
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [searchQuery, setSearchQuery] = useState(''); // State for the search query
     const navigate = useNavigate();
 
     // Fetch shoes data
@@ -14,6 +16,7 @@ const Home = () => {
             try {
                 const res = await axios.get("http://localhost:8800/shoes"); // Ensure this endpoint is correct
                 setShoes(res.data);
+                setFilteredShoes(res.data); // Initially display all shoes
             } catch (err) {
                 setError("Failed to fetch shoes.");
             } finally {
@@ -78,7 +81,21 @@ const Home = () => {
             console.error("Error adding item to cart:", err);
         }
     };
-    
+
+    // Search filter for shoes
+    const handleSearch = (e) => {
+        const query = e.target.value.toLowerCase();
+        setSearchQuery(query);
+
+        // Filter shoes based on the search query
+        const filtered = shoes.filter(shoe =>
+            shoe.prod_name.toLowerCase().includes(query) ||
+            shoe.category.toLowerCase().includes(query) ||
+            shoe.prod_description.toLowerCase().includes(query)
+        );
+        setFilteredShoes(filtered); // Update filtered shoes state
+    };
+
     // Display loading or error message
     if (loading) return <p>Loading...</p>;
     if (error) return <p>{error}</p>;
@@ -86,24 +103,39 @@ const Home = () => {
     return (
         <div>
             <h1>Welcome to the Store</h1>
+
+            {/* Search bar */}
+            <div className="search-bar">
+                <input
+                    type="text"
+                    placeholder="Search for shoes..."
+                    value={searchQuery}
+                    onChange={handleSearch}
+                />
+            </div>
+
             <div className='shoes'>
-                {shoes.map((shoe) => (
-                    <div className='shoe' key={shoe.id}>
-                        {shoe.image && <img src={shoe.image} alt="Shoe" />}
-                        <h2>{shoe.prod_name}</h2>
-                        <p>{shoe.prod_description}</p>
-                        <p>Category: {shoe.category}</p>
-                        <p>Stock: {shoe.stock}</p>
-                        <span>${shoe.price}</span>
-                        {shoe.stock > 0 ? (
-                            <button className='add-to-cart' onClick={() => handleAddToCart(shoe)}>
-                                Add to Cart
-                            </button>
-                        ) : (
-                            <p style={{ color: 'red'}}>Out of Stock</p>
-                        )}
-                    </div>
-                ))}
+                {filteredShoes.length === 0 ? (
+                    <p>No shoes found</p>
+                ) : (
+                    filteredShoes.map((shoe) => (
+                        <div className='shoe' key={shoe.id}>
+                            {shoe.image && <img src={shoe.image} alt="Shoe" />}
+                            <h2>{shoe.prod_name}</h2>
+                            <p>{shoe.prod_description}</p>
+                            <p>Category: {shoe.category}</p>
+                            <p>Stock: {shoe.stock}</p>
+                            <span>${shoe.price}</span>
+                            {shoe.stock > 0 ? (
+                                <button className='add-to-cart' onClick={() => handleAddToCart(shoe)}>
+                                    Add to Cart
+                                </button>
+                            ) : (
+                                <p style={{ color: 'red'}}>Out of Stock</p>
+                            )}
+                        </div>
+                    ))
+                )}
             </div>
         </div>
     );

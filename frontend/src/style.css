@@ -162,6 +162,29 @@ h2 {
     }
 }
 
+/* Search Bar Styling */
+.search-bar {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.search-bar input {
+    width: 80%;
+    max-width: 400px;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 25px;
+    border: 2px solid #ccc;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-bar input:focus {
+    border-color: #383838;
+    box-shadow: 0 0 5px rgba(26, 26, 26, 0.5);
+}
+
 .add-item {
     font-size: 18px;
     padding: 12px 25px;
