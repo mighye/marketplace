@@ -102,7 +102,7 @@ const Home = () => {
 
     return (
         <div>
-            <h1>Welcome to the Store</h1>
+            <h1>Welcome to the Shoe Hive</h1>
 
             {/* Search bar */}
             <div className="search-bar">

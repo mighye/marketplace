@@ -120,12 +120,12 @@ button a {
 }
 
 .form button {
-    background-color: #4caf50;
+    background-color: #242424;
     color: white;
 }
 
 .form button:hover {
-    background-color: #388e3c;
+    background-color: #525252;
 }
 
 /* Headings */
