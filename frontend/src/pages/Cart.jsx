@@ -6,7 +6,12 @@ const CartPage = () => {
     const [cartItems, setCartItems] = useState([]);
     const [totalCost, setTotalCost] = useState(0);
     const [shippingAddress, setShippingAddress] = useState('');
-    const [orderStatus, setOrderStatus] = useState(null); // Track order status
+    const [paymentMethod, setPaymentMethod] = useState('');  // State for payment method
+    const [gcashNumber, setGcashNumber] = useState('');  // GCash number state
+    const [cardNumber, setCardNumber] = useState('');  // Card number state
+    const [cardExpiry, setCardExpiry] = useState('');  // Card expiry state
+    const [cardCVV, setCardCVV] = useState('');  // Card CVV state
+    const [orderStatus, setOrderStatus] = useState(null);  // Order status
     const navigate = useNavigate();
     const userID = localStorage.getItem("userID");
     const token = localStorage.getItem("token");
@@ -80,33 +85,50 @@ const CartPage = () => {
     };
 
     const handlePlaceOrder = async () => {
+        if (!shippingAddress) {
+            alert("Please provide a shipping address.");
+            return;
+        }
+
+        if (!paymentMethod) {
+            alert("Please select a payment method.");
+            return;
+        }
+
+        // Validate payment method inputs
+        if (paymentMethod === 'GCash' && !gcashNumber) {
+            alert("Please provide your GCash number.");
+            return;
+        }
+
+        if (paymentMethod === 'Card' && (!cardNumber || !cardExpiry || !cardCVV)) {
+            alert("Please provide complete card details.");
+            return;
+        }
+
+        // Order data preparation
+        const orderData = {
+            userID,
+            items: cartItems.map(item => ({
+                shoeID: item.shoeID,
+                quantity: item.quantity,
+                price: item.price,
+            })),
+            totalAmount: totalCost,
+            shippingAddress,
+            paymentMethod,  // Include payment method
+            paymentDetails: paymentMethod === 'GCash' ? { gcashNumber } : paymentMethod === 'Card' ? { cardNumber, cardExpiry, cardCVV } : {},  // Include payment details based on method
+            status: "Pending",
+            orderDate: new Date().toISOString(),
+        };
+
         try {
-            if (!shippingAddress) {
-                alert("Please provide a shipping address.");
-                return;
-            }
-        
-            // Order data preparation
-            const orderData = {
-                userID,
-                items: cartItems.map(item => ({
-                    shoeID: item.shoeID,
-                    quantity: item.quantity,
-                    price: item.price,
-                })),
-                totalAmount: totalCost,
-                shippingAddress,
-                status: "Pending", // Initial status
-                orderDate: new Date().toISOString(),
-            };
-        
             console.log("Placing order:", orderData);
-        
-            // Send order data to the server
+
             await axios.post('http://localhost:8800/orders', orderData, {
                 headers: { Authorization: `Bearer ${token}` },
             });
-        
+
             // Deduct stock for each item
             for (const item of cartItems) {
                 try {
@@ -120,23 +142,23 @@ const CartPage = () => {
                     throw error;
                 }
             }
-        
+
             // Clear cart after successful order
             await axios.delete(`http://localhost:8800/cart/clear/${userID}`, {
                 headers: { Authorization: `Bearer ${token}` },
             });
-        
+
             setCartItems([]); // Clear local cart state
             setTotalCost(0);
             setOrderStatus('Pending');
-        
+
             alert("Order placed successfully!");
-        
+
             // Redirect to Orders page
             navigate('/orders');
         } catch (err) {
             console.error("Error placing order:", err);
-        
+
             if (err.response) {
                 alert(`Error placing order: ${err.response.data.message || err.response.data}`);
             } else {
@@ -145,17 +167,15 @@ const CartPage = () => {
         }
     };
 
-    const userRole = localStorage.getItem("role"); // Get the user role from localStorage
-    const isAuthenticated = localStorage.getItem("userID"); // Check if the user is logged in
+    const userRole = localStorage.getItem("role");
+    const isAuthenticated = localStorage.getItem("userID");
 
     useEffect(() => {
-        
         if (!isAuthenticated || userRole !== "Customer") {
             navigate("/");
         }
     }, [isAuthenticated, userRole, navigate]);
 
-    
     return (
         <div className="cart-container">
             <h1>Your Cart</h1>
@@ -195,26 +215,81 @@ const CartPage = () => {
                 </div>
             )}
 
-                <div className="shipping-address">
-                    <h3>Shipping Address</h3>
-                    <textarea
-                        id="shipping-address"  // Added the id attribute
-                        name="shippingAddress"  // Added the name attribute
-                        value={shippingAddress}
-                        onChange={(e) => setShippingAddress(e.target.value)}
-                        placeholder="Enter shipping address"
-                    ></textarea>
-                </div>
+            <div className="shipping-address">
+                <h3>Shipping Address</h3>
+                <textarea
+                    id="shipping-address"
+                    name="shippingAddress"
+                    value={shippingAddress}
+                    onChange={(e) => setShippingAddress(e.target.value)}
+                    placeholder="Enter shipping address"
+                ></textarea>
+            </div>
 
-            <button className="place-order-button" onClick={handlePlaceOrder}>
-                Place Order
-            </button>
+            <div className="payment-method">
+                <h3>Select Payment Method</h3>
+                <select
+                    value={paymentMethod}
+                    onChange={(e) => setPaymentMethod(e.target.value)}
+                >
+                    <option value="">Select a Payment Method</option>
+                    <option value="COD">Cash on Delivery (COD)</option>
+                    <option value="GCash">GCash</option>
+                    <option value="Card">Credit/Debit Card</option>
+                </select>
+            </div>
+
+            {/* GCash Payment Inputs */}
+            {paymentMethod === 'GCash' && (
+                <div className="payment-input">
+                    <input
+                        type="text"
+                        value={gcashNumber}
+                        onChange={(e) => setGcashNumber(e.target.value)}
+                        placeholder="Enter your GCash number"
+                    />
+                </div>
+            )}
+
+            {/* Card Payment Inputs */}
+            {paymentMethod === 'Card' && (
+                <div className="payment-input">
+                    <input
+                        type="text"
+                        value={cardNumber}
+                        onChange={(e) => setCardNumber(e.target.value)}
+                        placeholder="Card number"
+                        className="card-number"
+                    />
+                    <div className="payment-input card-details">
+                        <div>
+                            <input
+                                type="text"
+                                value={cardExpiry}
+                                onChange={(e) => setCardExpiry(e.target.value)}
+                                placeholder="Expiry (MM/YY)"
+                            />
+                        </div>
+                        <div>
+                            <input
+                                type="text"
+                                value={cardCVV}
+                                onChange={(e) => setCardCVV(e.target.value)}
+                                placeholder="CVV"
+                            />
+                        </div>
+                    </div>
+                </div>
+            )}
 
             <button className="continue-shopping-button" onClick={() => navigate('/')}>
                 Continue Shopping
             </button>
+            <button className="place-order-button" onClick={handlePlaceOrder}>
+                Place Order
+            </button>
 
-            {/* Order Status */}
+
             {orderStatus && <p>Order Status: {orderStatus}</p>}
         </div>
     );
